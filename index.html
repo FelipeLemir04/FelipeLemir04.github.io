@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio de Felipe Lemir</title>
+<meta name="description" content="Desarrollo web full stack con Laravel y React, y tableros en Power BI. Proyectos con videos y capturas.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Portfolio de Felipe Lemir">
+<meta property="og:description" content="Desarrollo web full stack con Laravel y React, y tableros en Power BI.">
+<meta property="og:url" content="https://felipelemir04.github.io/">
+<meta property="og:image" content="https://felipelemir04.github.io/videos/sistema-metricas.webp">
+<link rel="icon" href="capturas/perfil.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b2229;--side:#07181d;--panel:#12313a;--line:#28505b;--ink:#eef7f6;--soft:#b3cccd;--aqua:#62dccb;--hot:#ff7d68;--sun:#ffcf66;--mono:"JetBrains Mono",Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,pre{margin:0}ul{padding:0;list-style:none}
+p{max-width:66ch;text-wrap:pretty}
+a{color:var(--aqua);text-underline-offset:4px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+/* Menú */
+.side{position:fixed;inset:0 auto 0 0;width:220px;background:var(--side);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px 16px;overflow:auto}
+.logo{width:136px;height:136px;border-radius:50%;flex:none;object-fit:cover;border:3px solid var(--aqua)}
+nav{display:flex;flex-direction:column;width:100%}
+nav a{font:15px/1.3 var(--mono);color:var(--soft);text-decoration:none;text-align:center;padding:12px 8px;border-radius:6px}
+nav a:hover{color:var(--ink)}
+nav a[aria-current]{color:var(--side);background:var(--aqua);font-weight:700}
+.todo{margin-left:220px}
+section,footer{padding:clamp(48px,7vw,96px) clamp(16px,6vw,88px)}
+section>*,footer>*{max-width:1080px}
+/* Inicio */
+#inicio{min-height:min(100vh,860px);display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+h1 span{display:block}h1{font:800 clamp(46px,7.4vw,96px)/.98 var(--mono);letter-spacing:-.05em;color:var(--hot)}
+h1 span{color:var(--aqua)}
+.ini{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,4vw,64px);align-items:center}
+.lead{font-size:clamp(18px,1.7vw,21px);line-height:1.55;margin:28px 0 32px;max-width:60ch}
+.acc{display:flex;flex-wrap:wrap;gap:12px;max-width:none}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border:2px solid var(--hot);border-radius:6px;background:var(--hot);color:#2a0c06;font-weight:600;text-decoration:none}
+.btn:hover{background:#ff9a89;border-color:#ff9a89}
+.sec{background:none;border-color:var(--aqua);color:var(--aqua)}
+.sec:hover{background:var(--aqua);border-color:var(--aqua);color:var(--side)}
+h2{font:800 clamp(30px,4.2vw,46px)/1.1 var(--mono);letter-spacing:-.04em;color:var(--hot);margin-bottom:32px}
+h3{font-size:21px;line-height:1.25;font-weight:600}
+/* Sobre mí */
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.dos p{color:var(--soft);font-size:19px}
+pre{background:var(--side);border-radius:10px;padding:24px;overflow-x:auto;font:14px/1.8 var(--mono);color:var(--soft)}
+pre b{font-weight:400;color:var(--aqua)}pre i{font-style:normal;color:var(--sun)}pre em{font-style:normal;color:var(--hot)}
+.side,.alt{background:var(--side)}
+/* Proyectos */
+.proy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3.5vw,48px);align-items:center}
+.proy+.proy{margin-top:clamp(56px,7vw,88px)}
+.proy:nth-of-type(even) .play{order:2}
+.proy p{color:var(--soft)}.proy .meta{font:14px/1.6 var(--mono);color:var(--sun);margin:6px 0 12px}
+.pts{margin:16px 0 20px;display:grid;gap:8px;font-size:16px;line-height:1.5}
+.pts li{padding-left:22px;position:relative}
+.pts li::before{content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;background:var(--aqua);border-radius:2px}
+.proy .acc{margin-top:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips li{font:14px/1.3 var(--mono);padding:6px 10px;border-radius:5px;background:var(--panel);color:var(--aqua)}
+.play{position:relative;display:block;width:100%;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--side)}
+.play img{display:block;width:100%;height:auto;transition:transform .3s}
+.play:hover img{transform:scale(1.03)}
+.play span{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:9px;padding:8px 13px;border-radius:6px;background:var(--hot);color:#2a0c06;font:700 14px/1 var(--mono)}
+.play i{border:7px solid transparent;border-left:11px solid;border-right:0}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:32px}
+.tab h3{margin:18px 0 6px}.tab p{color:var(--soft);font-size:16px}
+.link{min-height:44px;padding:8px 0;border:0;background:none;color:var(--aqua);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.nota{color:var(--soft)}
+.hab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px}.hab h3{margin-bottom:14px}
+footer{background:var(--hot);color:#2a0c06}
+footer h2{color:inherit;margin-bottom:16px}
+footer a{color:inherit;font:700 clamp(17px,2.4vw,26px)/1.4 var(--mono);overflow-wrap:anywhere}
+footer .aviso{margin-top:36px;font-size:15px}
+footer :focus-visible{outline-color:#2a0c06}
+/* Visor */
+dialog{width:min(1400px,96vw);max-width:none;height:94vh;max-height:none;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--side);color:var(--ink)}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#000c}
+.pic{flex:1;min-height:0;overflow:auto;display:flex;padding:16px}
+.pic img{margin:auto;max-width:100%;max-height:100%;width:auto;height:auto;border-radius:4px}
+.pic video{margin:auto;width:100%;max-height:100%}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:14px 16px;background:var(--panel)}
+.bar div{flex:1 1 320px}.bar p{font-size:15px;line-height:1.45;color:var(--soft)}
+.bar span{display:flex;gap:8px}
+.bar button{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:6px;background:var(--side);color:var(--ink);font-size:15px}
+.bar button:hover{border-color:var(--aqua)}
+[hidden]{display:none!important}
+@media(max-width:1080px){.ini,.proy,.dos{grid-template-columns:minmax(0,1fr)}.proy:nth-of-type(even) .play{order:0}}
+@media(max-width:860px){.side{position:sticky;top:0;z-index:5;width:auto;flex-direction:row;justify-content:flex-start;gap:12px;padding:8px 12px}.logo{width:44px;height:44px;border-width:2px}nav{flex-direction:row;overflow-x:auto;scrollbar-width:none}nav a{flex:none;padding:12px 10px}.todo{margin:0}html{scroll-padding-top:64px}#inicio{min-height:min(calc(88vh - 60px),700px)}.tabs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.hab{grid-template-columns:minmax(0,1fr)}.pic{padding:10px}.pic img{max-width:none;max-height:none;width:820px;flex:none;margin:auto 0}.bar span{width:100%}.bar button{flex:1}pre{font-size:13px;padding:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.play img{transition:none}}
+</style>
+</head>
+<body>
+<header class="side">
+  <img class="logo" src="capturas/perfil.webp" width="200" height="200" alt="Foto de Felipe Lemir">
+  <nav aria-label="Secciones"><a href="#inicio" aria-current="true">Inicio</a><a href="#sobre-mi">Sobre mí</a><a href="#proyectos">Proyectos</a><a href="#tableros">Tableros</a><a href="#habilidades">Habilidades</a><a href="#contacto">Contacto</a></nav>
+</header>
+<div class="todo">
+<main>
+<section id="inicio">
+  <div class="ini"><div>
+  <h1>Felipe <span>Lemir</span></h1>
+  <p class="lead">Desarrollo web full stack con Laravel y React. Trabajo en sistemas para el Hospital Universitario de Mendoza: métricas de soporte, gestión de cirugías y portal de pacientes. También hago tableros de control para dirección general con Power BI.</p>
+  <p class="acc"><a class="btn" href="#proyectos">Ver proyectos</a><a class="btn sec" href="https://github.com/FelipeLemir04">GitHub</a></p>
+  </div>
+<pre tabindex="0"><code><em>const</em> felipe = {
+  <b>rol</b>: <i>'Desarrollo full stack'</i>,
+  <b>backend</b>: [<i>'PHP'</i>, <i>'Laravel'</i>],
+  <b>frontend</b>: [<i>'React'</i>, <i>'Inertia'</i>],
+  <b>datos</b>: [<i>'MySQL'</i>, <i>'Power BI'</i>],
+  <b>sistemas</b>: <em>3</em>,
+  <b>tableros</b>: <em>3</em>,
+};</code></pre>
+  </div>
+</section>
+<section id="sobre-mi" class="alt">
+  <h2>Sobre mí</h2>
+  <div class="dos">
+    <div><p>Hago sistemas que usan personas con tareas muy distintas: pacientes, cirujanos, administrativos y directivos. Por eso cada rol entra a su propia pantalla y ve solo lo que necesita.</p></div>
+    <div><p>Trabajo en todo el recorrido: la base de datos, la lógica en Laravel, la interfaz en React y los tableros con los que después se toman decisiones.</p></div>
+  </div>
+</section>
+<section id="proyectos"><h2>Proyectos</h2><article class="proy" id="metricas"><button type="button" class="play" data-v="sistema-metricas" data-t="Panel de métricas de tickets" aria-label="Ver video: Panel de métricas de tickets, 1:55"><img src="videos/sistema-metricas.webp" width="1280" height="720" alt=""><span><i></i>1:55</span></button><div><h3>Panel de métricas de tickets</h3><p class="meta">Proyecto individual</p><p>Muestra a cada jefe la carga de sus equipos y a la dirección la comparación entre todos, a partir de la base del sistema de tickets que ya usaba el hospital.</p><ul class="pts"><li>Cada rol ve solo lo suyo, y el servidor lo controla en cada pedido.</li><li>Métricas en caché y tabla paginada en el servidor, para consultar menos la base remota.</li><li>Registro de auditoría y 61 tests automáticos.</li></ul><ul class="chips"><li>Laravel 12</li><li>React</li><li>Inertia</li><li>Recharts</li><li>Tailwind</li></ul><p class="acc"><button type="button" class="btn" data-v="sistema-metricas" data-t="Panel de métricas de tickets">Ver video</button><button type="button" class="btn sec" data-g="met" data-i="0">Ver 10 capturas</button></p></div></article><article class="proy" id="cirugias"><button type="button" class="play" data-v="sistema-cirugias" data-t="Gestión de cirugías" aria-label="Ver video: Gestión de cirugías, 5:16"><img src="videos/sistema-cirugias.webp" width="1280" height="720" alt=""><span><i></i>5:16</span></button><div><h3>Gestión de cirugías</h3><p class="meta">Proyecto en equipo</p><p>Coordina quirófanos, autorizaciones, materiales y consentimientos entre seis roles.</p><ul class="pts"><li>Pedido de cancelación con aviso por mail y un bloqueo para que dos personas no lo resuelvan a la vez.</li><li>Consentimiento informado digital o firmado en papel, con constancia de quién lo cargó.</li><li>Obras sociales del paciente traídas desde el sistema del hospital, sin duplicarse.</li></ul><ul class="chips"><li>Laravel 12</li><li>React</li><li>Inertia</li><li>MySQL</li><li>Pest</li></ul><p class="acc"><button type="button" class="btn" data-v="sistema-cirugias" data-t="Gestión de cirugías">Ver video</button><button type="button" class="btn sec" data-g="qui" data-i="0">Ver 27 capturas</button></p></div></article><article class="proy" id="portal"><button type="button" class="play" data-v="sistema-portal" data-t="Portal de pacientes y médicos" aria-label="Ver video: Portal de pacientes y médicos, 2:05"><img src="videos/sistema-portal.webp" width="1280" height="720" alt=""><span><i></i>2:05</span></button><div><h3>Portal de pacientes y médicos</h3><p class="meta">Proyecto en equipo</p><p>Los pacientes piden turnos y consultan sus estudios; los médicos les comparten documentación.</p><ul class="pts"><li>Informes de anatomía patológica en PDF, con el formato del hospital y la firma profesional.</li><li>Estudios por imágenes integrados con un sistema externo mediante tokens firmados.</li><li>Validación que evita reservar dos turnos cercanos de la misma especialidad.</li></ul><ul class="chips"><li>Laravel 12</li><li>React</li><li>Inertia</li><li>DomPDF</li><li>JWT</li></ul><p class="acc"><button type="button" class="btn" data-v="sistema-portal" data-t="Portal de pacientes y médicos">Ver video</button><button type="button" class="btn sec" data-g="por" data-i="0">Ver 13 capturas</button></p></div></article></section>
+<section id="tableros" class="alt"><h2>Tableros en Power BI</h2><p class="nota">Diseño y desarrollo propios. Los videos y las imágenes son recreaciones: siguen el diseño de los originales, con datos inventados.</p><div class="tabs"><article class="tab"><button type="button" class="play" data-v="tablero-totem" data-t="Atención por tótem" aria-label="Ver video: Atención por tótem, 1:03"><img src="videos/tablero-totem.webp" width="1280" height="720" alt=""><span><i></i>1:03</span></button><h3>Atención por tótem</h3><p>Detecta demoras, áreas con más demanda y usuarios con más carga. Cada indicador explica cómo se calcula.</p><button type="button" class="link" data-g="bi" data-i="0">Ver capturas</button></article><article class="tab"><button type="button" class="play" data-v="tablero-economia" data-t="Economía hospitalaria" aria-label="Ver video: Economía hospitalaria, 0:51"><img src="videos/tablero-economia.webp" width="1280" height="720" alt=""><span><i></i>0:51</span></button><h3>Economía hospitalaria</h3><p>Facturación por obra social y mes hasta cada comprobante, y cierres de caja por punto de venta.</p><button type="button" class="link" data-g="bi" data-i="2">Ver capturas</button></article><article class="tab"><button type="button" class="play" data-v="tablero-anatomia-patologica" data-t="Anatomía patológica" aria-label="Ver video: Anatomía patológica, 0:35"><img src="videos/tablero-anatomia-patologica.webp" width="1280" height="720" alt=""><span><i></i>0:35</span></button><h3>Anatomía patológica</h3><p>Estudios hechos y pendientes, y cuántos días tardan, comparado con el mes anterior.</p><button type="button" class="link" data-g="bi" data-i="4">Ver captura</button></article></div></section>
+<section id="habilidades"><h2>Habilidades</h2><div class="hab"><div><h3>Backend</h3><ul class="chips"><li>PHP 8</li><li>Laravel 12</li><li>APIs externas</li><li>JWT</li><li>Generación de PDF</li></ul></div><div><h3>Frontend</h3><ul class="chips"><li>React</li><li>Inertia</li><li>Tailwind CSS</li><li>Recharts</li><li>Vite</li></ul></div><div><h3>Datos</h3><ul class="chips"><li>MySQL</li><li>Varias bases a la vez</li><li>Caché</li><li>Power BI</li><li>DAX</li></ul></div><div><h3>Calidad y equipo</h3><ul class="chips"><li>PHPUnit</li><li>Pest</li><li>Git</li><li>GitHub</li><li>Trabajo con ramas</li></ul></div></div></section>
+</main>
+<footer id="contacto">
+  <h2>Contacto</h2>
+  <a href="https://github.com/FelipeLemir04">github.com/FelipeLemir04</a>
+  <p class="aviso">Las capturas y los videos son de copias locales y los de Power BI son recreaciones. Todos los datos son ficticios: los pacientes, los profesionales y las cifras no son reales. Puedo contar en una entrevista cómo está hecho cada sistema.</p>
+</footer>
+</div>
+<dialog id="visor" aria-label="Capturas y videos">
+  <div class="pic" tabindex="0"><img id="v-img" alt=""><video id="v-vid" controls playsinline hidden></video></div>
+  <div class="bar"><div><h3 id="v-t"></h3><p id="v-p"></p></div><span><button type="button" id="v-ant">Anterior</button><button type="button" id="v-sig">Siguiente</button><button type="button" id="v-x">Cerrar</button></span></div>
+</dialog>
+<script>
+{
+// [archivo, ancho, alto, título, descripción]
+const G={"bi":[["bi-01-totem.webp", 1500, 844, "Tótem", "Tickets generados, atendidos y cancelados, y el tiempo promedio hasta que se atiende cada uno, por día y por usuario."], ["bi-02-vacunatorio.webp", 1500, 844, "Tótem: vacunatorio", "El mismo análisis para el vacunatorio, con el listado de pacientes."], ["bi-03-facturacion.webp", 1500, 844, "Economía: facturación", "Lo facturado a cada obra social por mes. Cada fila se abre en facturas y notas de crédito, hasta llegar al comprobante."], ["bi-04-cierres-caja.webp", 1500, 844, "Economía: cierres de caja", "Los recibos del día por punto de venta, con lo percibido, las notas de crédito y el total cobrado."], ["bi-05-anatomia-patologica.webp", 1500, 844, "Anatomía patológica", "Estudios por tipo y estado, cuántos días tardan en promedio y la comparación con el mes anterior."]],"met": [["met-01-ingreso.webp", 1500, 949, "Ingreso", "Acceso solo para personal autorizado, con límite de intentos fallidos."],
+["met-02-resumen.webp", 1500, 984, "Resumen del hospital", "La vista de dirección: total de tickets, carga por equipo, cierres por mes y una tabla comparativa que lleva al detalle de cada equipo."],
+["met-03-graficos.webp", 1500, 1028, "Gráficos por equipo", "Estado de los tickets, trabajo resuelto por cada técnico y áreas que más piden soporte. Se puede cambiar de equipo y de año."],
+["met-04-tabla.webp", 1500, 1052, "Tabla de tickets", "Filtros por número, técnico, estado, solicitante y fecha. El filtrado y la paginación se hacen en el servidor."],
+["met-05-oscuro.webp", 1500, 1028, "Vista del jefe, en modo oscuro", "El jefe de área solo ve los equipos que tiene asignados: no aparece el resumen del hospital."],
+["met-06-usuarios.webp", 1500, 949, "Usuarios", "El administrador gestiona las cuentas y los equipos de cada persona, sin acceso a los tickets."],
+["met-07-usuario-nuevo.webp", 1500, 949, "Alta de usuario", "Se elige el rol y los equipos a cargo. El sistema genera una contraseña temporal que hay que cambiar al ingresar."],
+["met-08-equipos.webp", 1500, 949, "Equipos", "La ticketera no guarda los nombres de los equipos, así que se definen acá."],
+["met-09-auditoria.webp", 1500, 949, "Auditoría", "Cada cambio sobre usuarios y equipos queda registrado con autor, fecha y detalle."],
+["met-10-perfil.webp", 1500, 949, "Cambio de contraseña", "Cada persona cambia su propia contraseña."]], "por": [["por-01-ingreso.webp", 1500, 949, "Ingreso", "Entrada de pacientes, con acceso separado para el personal médico."],
+["por-02-registro.webp", 1500, 949, "Creación de cuenta", "El paciente verifica su documento para vincular la cuenta con su historia clínica."],
+["por-03-inicio.webp", 1500, 787, "Inicio", "El próximo turno con sus recordatorios y los últimos estudios."],
+["por-04-turnos.webp", 1500, 949, "Mis turnos", "Próximos turnos e historial de visitas. Cada turno da acceso a sus indicaciones."],
+["por-05-indicaciones.webp", 1500, 949, "Indicaciones", "La preparación que necesita cada estudio o especialidad, disponible desde el turno."],
+["por-06-turno-especialidad.webp", 1500, 949, "Pedir un turno: especialidad", "Primer paso de la reserva. Una validación evita dos turnos cercanos de la misma especialidad."],
+["por-07-turno-fecha.webp", 1500, 949, "Pedir un turno: fecha y hora", "El calendario habilita solo los días con lugar."],
+["por-08-informes.webp", 1500, 949, "Mis informes", "Estudios de distintas áreas en una sola lista. Incluye anatomía patológica y estudios por imágenes."],
+["por-09-informe-pdf.webp", 1191, 1290, "Informe en PDF", "El informe de anatomía patológica que descarga el paciente, con el formato del hospital y la firma profesional."],
+["por-10-cartilla.webp", 1500, 949, "Cartilla médica", "Especialidades y profesionales, con acceso directo a la reserva."],
+["por-11-documentacion.webp", 1500, 949, "Documentación", "Material que los médicos comparten con el paciente."],
+["por-12-agenda-medico.webp", 1500, 949, "Agenda médica", "Primera versión de la agenda del profesional: una maqueta de la interfaz con datos de ejemplo."],
+["por-13-panel-medico.webp", 1500, 949, "Panel del médico", "El profesional busca a un paciente y le comparte documentos o videos."]], "qui": [["qui-01-ingreso.webp", 1500, 949, "Ingreso", "Una sola entrada para el personal; cada rol llega a su propia pantalla."],
+["qui-02-tablero.webp", 1500, 1200, "Tablero del gestor", "Lo que pasa hoy, las cirugías en riesgo y qué le falta a cada una."],
+["qui-03-cirugias.webp", 1500, 1149, "Cirugías", "Listado completo con filtros y el estado de cada requisito."],
+["qui-04-agenda.webp", 1500, 949, "Agenda", "Vista por mes, semana o día."],
+["qui-05-nueva.webp", 1500, 949, "Nueva cirugía", "Empieza por el documento del paciente. El formulario siguiente trae sus obras sociales activas desde el sistema del hospital."],
+["qui-06-expediente.webp", 1500, 970, "Expediente de la cirugía", "Estado del proceso, equipo quirúrgico y datos del paciente en un solo lugar."],
+["qui-06b-preparacion.webp", 1500, 949, "Expediente: preparación", "Las indicaciones que el paciente tiene que seguir antes de operarse."],
+["qui-06c-materiales.webp", 1500, 949, "Expediente: materiales", "Insumos pedidos y su estado."],
+["qui-06e-autorizacion.webp", 1500, 949, "Expediente: autorización", "Seguimiento del trámite con la obra social."],
+["qui-06f-evaluacion.webp", 1500, 1268, "Expediente: evaluación", "El cuestionario que responde el paciente y la evaluación anestésica."],
+["qui-06g-documentos.webp", 1500, 949, "Expediente: documentos", "Qué papeles presentó el paciente y cuáles faltan."],
+["qui-07-cirujano.webp", 1500, 949, "Vista del cirujano", "Sus pacientes de hoy, los próximos días y lo que falta resolver."],
+["qui-07b-consentimiento.webp", 1500, 970, "Consentimiento informado", "El cirujano puede reenviarlo al paciente o registrar que se firmó en papel."],
+["qui-08-pedir-cancelacion.webp", 1500, 949, "Cancelación: el pedido", "El cirujano asignado pide cancelar y explica el motivo. El sistema les avisa por mail a los gestores."],
+["qui-09-resolver-cancelacion.webp", 1500, 1219, "Cancelación: la respuesta", "El gestor ve el pedido en el expediente y lo confirma o lo rechaza. La cirugía sigue agendada hasta entonces."],
+["qui-10-anestesista.webp", 1500, 949, "Vista del anestesista", "Pacientes por evaluar, ordenados por fecha de cirugía."],
+["qui-11-admision.webp", 1500, 949, "Admisión", "Documentación pendiente y turnos de anestesia."],
+["qui-12-direccion.webp", 1500, 1068, "Dirección médica", "Volumen mensual, tasa de suspensión y uso de los quirófanos."],
+["qui-13-admin.webp", 1500, 949, "Catálogos", "Los datos maestros que configura el administrador."],
+["qui-13b-tipos.webp", 1500, 949, "Buscador de tipos de cirugía", "Búsqueda por nombre en un catálogo de 88 procedimientos."],
+["qui-14-usuarios.webp", 1500, 949, "Usuarios", "Cuentas y roles del personal."],
+["qui-15-cuestionario.webp", 1500, 1050, "Cuestionario preanestésico", "Versiones del cuestionario que responde el paciente."],
+["qui-16-precios.webp", 1500, 949, "Proveedores y precios", "Quién ofrece cada material y a qué precio."],
+["qui-17-portal-cirugias.webp", 1500, 1140, "Portal del paciente: mis cirugías", "El paciente ve sus cirugías y lo que le falta hacer."],
+["qui-18-portal-resumen.webp", 1500, 985, "Portal del paciente: pasos", "El camino completo hasta el día de la operación."],
+["qui-19-portal-preparacion.webp", 1500, 972, "Portal del paciente: el día", "Horarios, ayuno, lugar y qué llevar."],
+["qui-20-portal-consentimiento.webp", 1500, 949, "Portal del paciente: consentimiento", "Cómo se lee y se firma el documento."]]};
+const $=i=>document.getElementById(i),v=$('visor'),vid=$('v-vid');let g=null,i=0;
+const modo=video=>{vid.hidden=!video;$('v-img').hidden=$('v-ant').hidden=$('v-sig').hidden=video};
+const mostrar=()=>{const L=G[g],[f,w,a,t,p]=L[i],m=$('v-img');m.src='capturas/'+f;m.width=w;m.height=a;m.alt=t;$('v-t').textContent=`${t} (${i+1} de ${L.length})`;$('v-p').textContent=p;const c=m.parentElement;c.scrollTo((c.scrollWidth-c.clientWidth)/2,0)};
+const mover=n=>{if(!g)return;i=(i+n+G[g].length)%G[g].length;mostrar()};
+document.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{g=b.dataset.g;i=+b.dataset.i;modo(false);v.showModal();mostrar()}));
+document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>{g=null;modo(true);const n='videos/'+b.dataset.v;vid.poster=n+'.webp';vid.src=n+'.mp4';$('v-t').textContent=b.dataset.t;$('v-p').textContent='Recorrido en video con explicaciones escritas, sin sonido.';v.showModal();vid.play().catch(()=>{})}));
+v.addEventListener('close',()=>{vid.pause();vid.removeAttribute('src');vid.load()});
+$('v-ant').addEventListener('click',()=>mover(-1));$('v-sig').addEventListener('click',()=>mover(1));$('v-x').addEventListener('click',()=>v.close());
+v.addEventListener('click',e=>{if(e.target===v)v.close()});
+v.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')mover(-1);if(e.key==='ArrowRight')mover(1)});
+// Marca en el menú la sección que se está viendo
+const links=[...document.querySelectorAll('nav a')],secs=links.map(a=>$(a.hash.slice(1)));
+const marcar=()=>{let k=secs.findLastIndex(s=>s.getBoundingClientRect().top<innerHeight*.4);if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=secs.length-1;links.forEach((a,j)=>j===Math.max(k,0)?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));const n=links[0].parentElement,l=links[Math.max(k,0)];n.scrollLeft=l.offsetLeft-n.offsetLeft-(n.clientWidth-l.offsetWidth)/2};
+addEventListener('scroll',marcar,{passive:true});addEventListener('resize',marcar);marcar();
+}
+</script>
+</body>
+</html>
